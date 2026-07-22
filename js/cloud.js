@@ -27,23 +27,21 @@ class Cloud {
     // ==========================
     static getActiveUser() {
 
-        const user = localStorage.getItem(
-            "WA_BROADCAST_ACTIVE_USER"
-        );
+    const user = localStorage.getItem("WA_BROADCAST_ACTIVE_USER");
 
-        if (!user) return null;
+    if (!user) return null;
 
+    try {
         return JSON.parse(user);
+    } catch (e) {
+        console.warn("Invalid active user:", user);
 
+        localStorage.removeItem("WA_BROADCAST_ACTIVE_USER");
+
+        return null;
     }
 
-    static logout() {
-
-        localStorage.removeItem(
-            "WA_BROADCAST_ACTIVE_USER"
-        );
-
-    }
+}
 
 }
 window.Cloud = Cloud;
