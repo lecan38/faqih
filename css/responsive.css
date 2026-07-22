@@ -1,0 +1,158 @@
+/* Responsive CSS untuk WA BROADCAST MANAGER PRO */
+
+/* Media Query untuk Tablet dan HP */
+@media (max-width: 1024px) {
+  :root {
+    --sidebar-width: 240px;
+  }
+
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .broadcast-split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Media Query untuk HP (Mobile Screens) */
+@media (max-width: 768px) {
+  /* Sidebar Drawer Behavior */
+  aside {
+    transform: translateX(-100%);
+    box-shadow: none;
+  }
+
+  aside.active {
+    transform: translateX(0);
+    box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+  }
+
+  main {
+    margin-left: 0 !important;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  header {
+    padding: 0 16px;
+  }
+
+  header h1 {
+    font-size: 1.1rem;
+  }
+
+  .page-section {
+    padding: 16px;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  /* Section Header Stack */
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .section-actions {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+
+  .section-actions .btn {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .card-header-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .search-filter-box {
+    width: 100%;
+    max-width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-input-wrapper, 
+  .search-filter-box select {
+    width: 100%;
+  }
+
+  /* Table layout overrides for mobile */
+  th, td {
+    padding: 10px 14px;
+    font-size: 0.8rem;
+  }
+
+  /* Sembunyikan kolom kategori atau status yang kurang penting di mobile jika sempit */
+  .hide-on-mobile {
+    display: none;
+  }
+
+  /* Dialogs / Modals */
+  .modal-container {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .modal-footer {
+    padding: 12px 16px;
+  }
+
+  /* Broadcast View Stack */
+  .broadcast-split {
+    gap: 16px;
+  }
+
+  .chat-bubble {
+    max-width: 95%;
+  }
+
+  /* Toasts */
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    width: auto;
+    max-width: none;
+    bottom: 16px;
+  }
+}
+
+/* Sidebar Backdrop overlay on mobile */
+.sidebar-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 45;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.sidebar-backdrop.show {
+  opacity: 1;
+  pointer-events: auto;
+}

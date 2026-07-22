@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WA Broadcast Manager Pro - Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <!-- Load SheetJS for Excel/CSV Import -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <!-- App Layout Container -->
+    <div id="app-container" style="display: flex;">
+      
+      <!-- Mobile Sidebar Backdrop Overlay -->
+      <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+      <!-- Loading Spinner Overlay -->
+      <div id="loading-overlay" class="loading-overlay">
+        <div class="spinner"></div>
+        <div id="loading-text" class="loading-text">Memproses file...</div>
+      </div>
+
+      <!-- Left Sidebar navigation -->
+      <aside id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              <path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/>
+            </svg>
+          </div>
+          <div class="brand-name">
+            WA BROADCAST
+            <span>MANAGER PRO</span>
+          </div>
+        </div>
+        
+        <ul class="sidebar-menu">
+          <li class="menu-item active" data-target="dashboard">
+            <a class="menu-link">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li class="menu-item" data-target="contacts">
+            <a class="menu-link">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Kontak</span>
+            </a>
+          </li>
+          <li class="menu-item" data-target="templates">
+            <a class="menu-link">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+              <span>Template</span>
+            </a>
+          </li>
+          <li class="menu-item" data-target="broadcast">
+            <a class="menu-link">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              <span>Broadcast</span>
+            </a>
+          </li>
+          <li class="menu-item" data-target="history">
+            <a class="menu-link">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
+              <span>Riwayat</span>
+            </a>
+          </li>
+          <li class="menu-item" data-target="users" id="menu-item-users" style="display: none;">
+            <a class="menu-link">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>Kelola User</span>
+            </a>
+          </li>
+          <li class="menu-item" data-target="settings">
+            <a class="menu-link">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Pengaturan</span>
+            </a>
+          </li>
+        </ul>
+        
+        <!-- Sidebar User Footer Section -->
+        <div class="sidebar-user-section" id="sidebar-user-section">
+          <div class="user-avatar" id="user-avatar-initial">-</div>
+          <div class="user-info">
+            <div class="user-name" id="user-display-name">Guest</div>
+            <div class="user-role" id="user-display-role">Pengunjung</div>
+          </div>
+          <button id="btn-logout" class="btn-logout" title="Keluar">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right Main Content Panel -->
+      <main>
+        
+        <!-- App Top Header -->
+        <header>
+          <div class="header-title-section">
+            <button id="menu-toggle" class="menu-toggle">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            </button>
+            <h1 id="page-title">Dashboard</h1>
+          </div>
+          <div class="header-status">
+            <div id="quota-badge" class="limit-badge">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="12" y1="9" x2="12.01" y2="9"/></svg>
+              <span>Sisa Kuota: <b id="quota-remaining-val">0</b> / 100</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Dynamic Page Sections -->
+        
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="dashboard" class="page-section active">
+          <!-- Bento Grid of Statistics -->
+          <div class="bento-grid">
+            <div class="stat-card">
+              <div class="stat-icon primary-teal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="stat-info">
+                <h3>Total Kontak</h3>
+                <div id="stat-total-contacts" class="stat-value">0</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon primary-teal">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+              <div class="stat-info">
+                <h3>Total Template</h3>
+                <div id="stat-total-templates" class="stat-value">0</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon whatsapp-green">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              </div>
+              <div class="stat-info">
+                <h3>Broadcast Hari Ini</h3>
+                <div id="stat-today-broadcast" class="stat-value">0</div>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon warning-amber">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+              </div>
+              <div class="stat-info">
+                <h3>Sisa Kuota Hari Ini</h3>
+                <div id="stat-remaining-quota" class="stat-value">20</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Last History Logs -->
+          <div class="content-card">
+            <div class="card-header-actions">
+              <h2>Riwayat Pengiriman Terakhir</h2>
+              <button class="btn btn-secondary btn-nav-to" data-target="history">
+                <span>Lihat Semua</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+            <div class="table-responsive">
+              <table id="table-dashboard-history">
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Nama Kontak</th>
+                    <th>Nomor WhatsApp</th>
+                    <th>Template</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dashboard-history-list">
+                  <!-- Will be rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. KONTAK VIEW -->
+        <section id="contacts" class="page-section">
+          <div class="section-header">
+            <h2>Manajemen Kontak</h2>
+            <div class="section-actions">
+              <!-- File Selectors hidden -->
+              <div class="file-upload-wrapper">
+                <button class="btn btn-secondary">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>Import Excel/CSV</span>
+                </button>
+                <input type="file" id="btn-import-excel" accept=".xlsx, .xls, .csv" />
+              </div>
+              
+              <button id="btn-add-contact" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Tambah Kontak</span>
+              </button>
+
+              <button id="btn-delete-selected-contacts" class="btn btn-danger" style="display: none;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+                <span>Hapus (<span id="delete-selected-count">0</span>)</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <div class="card-header-actions">
+              <div class="search-filter-box">
+                <div class="search-input-wrapper">
+                  <svg class="search-icon-svg" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="contacts-search-input" class="form-control" placeholder="Cari berdasarkan nama atau nomor..." />
+                </div>
+                <select id="contacts-filter-category" class="form-control" style="width: 160px;">
+                  <option value="">Semua Kategori</option>
+                  <!-- Populated dynamically -->
+                </select>
+                <select id="contacts-filter-owner" class="form-control" style="width: 160px; display: none;">
+                  <option value="">Semua Pemilik</option>
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table id="table-contacts">
+                <thead>
+                  <tr>
+                    <th class="th-checkbox">
+                      <input type="checkbox" id="checkbox-all-contacts" class="custom-checkbox" />
+                    </th>
+                    <th>Nama</th>
+                    <th>Nomor WhatsApp</th>
+                    <th>Kategori</th>
+                    <th id="th-contact-owner" style="display: none;">Pemilik</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="contacts-list">
+                  <!-- Will be rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. TEMPLATE VIEW -->
+        <section id="templates" class="page-section">
+          <div class="section-header">
+            <h2>Template Pesan</h2>
+            <div class="section-actions">
+              <div class="file-upload-wrapper">
+                <button class="btn btn-secondary">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <span>Import TXT</span>
+                </button>
+                <input type="file" id="btn-import-txt" accept=".txt" />
+              </div>
+
+              <button id="btn-add-template" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Tambah Template</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <div class="card-header-actions">
+              <div class="search-filter-box">
+                <div class="search-input-wrapper">
+                  <svg class="search-icon-svg" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="templates-search-input" class="form-control" placeholder="Cari judul atau isi template..." />
+                </div>
+                <select id="templates-filter-category" class="form-control" style="width: 160px;">
+                  <option value="">Semua Kategori</option>
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table id="table-templates">
+                <thead>
+                  <tr>
+                    <th>Judul</th>
+                    <th>Kategori</th>
+                    <th>Tanggal Dibuat</th>
+                    <th>Isi Pesan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="templates-list">
+                  <!-- Will be rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. BROADCAST VIEW -->
+        <section id="broadcast" class="page-section">
+          <div class="section-header">
+            <h2>Kirim Broadcast WhatsApp</h2>
+          </div>
+
+          <!-- Alert warning jika batas tercapai -->
+          <div id="alert-limit-warning" class="stat-card" style="display: none; background-color: var(--error-bg); border-color: var(--error); color: var(--error); margin-bottom: 24px; padding: 16px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span style="font-weight: 600;">Batas broadcast hari ini telah tercapai.</span>
+          </div>
+
+          <div class="broadcast-split">
+            <!-- Left inputs steps selection -->
+            <div class="broadcast-steps">
+              
+              <!-- STEP 1: PILIH KONTAK -->
+              <div class="step-card">
+                <div class="step-header">
+                  <div class="step-number">1</div>
+                  <h3 class="step-title">Pilih Kontak Tujuan</h3>
+                </div>
+                <div class="form-group">
+                  <label for="broadcast-contact-select">Silakan pilih kontak:</label>
+                  <select id="broadcast-contact-select" class="form-control">
+                    <option value="">-- Pilih Kontak --</option>
+                    <!-- Dynamically populated -->
+                  </select>
+                </div>
+                <div style="font-size: 0.75rem; color: var(--text-secondary); margin-top: -10px;">
+                  Tip: placeholder {nama}, {nomor}, {kategori} akan diganti otomatis.
+                </div>
+              </div>
+
+              <!-- STEP 2: PILIH TEMPLATE -->
+              <div class="step-card">
+                <div class="step-header">
+                  <div class="step-number">2</div>
+                  <h3 class="step-title">Pilih Template Pesan</h3>
+                </div>
+                
+                <div class="template-grid-select" id="broadcast-template-grid">
+                  <!-- Rendered dynamically -->
+                </div>
+              </div>
+
+              <!-- STEP 3: MASUKKAN LINK -->
+              <div class="step-card">
+                <div class="step-header">
+                  <div class="step-number">3</div>
+                  <h3 class="step-title">Masukkan Link</h3>
+                </div>
+                <div class="form-group">
+                  <label for="broadcast-link-input">Tautan / URL Anda:</label>
+                  <input type="text" id="broadcast-link-input" class="form-control" placeholder="Contoh: https://google.com" />
+                </div>
+                <div style="font-size: 0.725rem; color: var(--text-secondary); margin-top: -10px;">
+                  Tip: placeholder <b>[Link Anda]</b> akan diganti otomatis dengan link ini.
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right WhatsApp Preview & Action -->
+            <div class="step-card" style="display: flex; flex-direction: column; height: 100%;">
+              <div class="step-header">
+                <div class="step-number">4</div>
+                <h3 class="step-title">Live Preview & Kirim WhatsApp</h3>
+              </div>
+
+              <div class="chat-preview-box" style="flex: 1; display: flex; flex-direction: column; gap: 16px;">
+                <div style="font-size: 0.8rem; color: var(--text-secondary); font-weight: 500;">
+                  Penerima: <span id="preview-recipient-name" style="color: var(--text-primary); font-weight: 600;">(Belum dipilih)</span> 
+                  (<span id="preview-recipient-phone" style="font-family: var(--font-mono);">-</span>)
+                </div>
+
+                <!-- Chat phone mockup -->
+                <div class="chat-phone-mockup">
+                  <div class="chat-bubble" id="preview-bubble-text">
+                    Silakan pilih kontak dan template di sebelah kiri untuk melihat pratinjau isi pesan WhatsApp di sini...
+                    <div class="chat-bubble-time">12:00</div>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="broadcast-custom-message">Kustomisasi Isi Pesan (Opsional):</label>
+                  <textarea id="broadcast-custom-message" class="form-control" style="min-height: 120px;" placeholder="Edit pesan langsung sebelum menekan tombol kirim..."></textarea>
+                </div>
+
+                <!-- Big Broadcast Action Button -->
+                <button id="btn-trigger-broadcast" class="btn btn-accent" style="width: 100%; padding: 14px; font-weight: 600; font-size: 1rem;" disabled>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                  </svg>
+                  <span>BUKA WHATSAPP (CHAT)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. RIWAYAT VIEW -->
+        <section id="history" class="page-section">
+          <div class="section-header">
+            <h2>Riwayat Broadcast</h2>
+            <button id="btn-clear-history" class="btn btn-danger">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              <span>Bersihkan Riwayat</span>
+            </button>
+          </div>
+
+          <div class="content-card">
+            <div class="card-header-actions">
+              <div class="search-input-wrapper" style="max-width: 400px;">
+                <svg class="search-icon-svg" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="history-search-input" class="form-control" placeholder="Cari berdasarkan nama atau nomor..." />
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table id="table-history">
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Jam</th>
+                    <th>Nama Kontak</th>
+                    <th>Nomor</th>
+                    <th>Template</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="history-list">
+                  <!-- Will be rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. PENGATURAN VIEW -->
+        <section id="settings" class="page-section">
+          <div class="section-header">
+            <h2>Pengaturan Sistem</h2>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; align-items: start;" class="settings-grid">
+            
+            <!-- Backup & Restore LocalStorage -->
+            <div class="step-card">
+              <h3 style="font-size: 1.05rem; font-weight: 600; margin-bottom: 8px;">Backup & Restore Data</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
+                Simpan semua kontak, template, dan riwayat Anda ke file fisik cadangan (.json) atau pulihkan data dari file cadangan sebelumnya.
+              </p>
+
+              <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <button id="btn-backup-data" class="btn btn-secondary">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Backup LocalStorage</span>
+                </button>
+
+                <div class="file-upload-wrapper">
+                  <button class="btn btn-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    <span>Restore Backup</span>
+                  </button>
+                  <input type="file" id="btn-restore-data" accept=".json" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Export Contacts & Reset -->
+            <div class="step-card">
+              <h3 style="font-size: 1.05rem; font-weight: 600; margin-bottom: 8px;">Ekspor & Reset Data</h3>
+              <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px;">
+                Ekspor semua data kontak saat ini ke file spreadsheet .xlsx yang kompatibel atau hapus semua data di LocalStorage kembali ke pengaturan awal.
+              </p>
+
+              <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <button id="btn-export-contacts" class="btn btn-secondary">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>Ekspor Kontak (Excel)</span>
+                </button>
+
+                <button id="btn-reset-system" class="btn btn-danger">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                  <span>Reset Semua Data</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 7. KELOLA USER VIEW -->
+        <section id="users" class="page-section">
+          <div class="section-header">
+            <h2>Manajemen Pengguna (User)</h2>
+            <div class="section-actions">
+              <button id="btn-add-user" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Tambah User Baru</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <div class="table-responsive">
+              <table id="table-users">
+                <thead>
+                  <tr>
+                    <th>Username</th>
+                    <th>Nama Lengkap</th>
+                    <th>Role (Peran)</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="users-list">
+                  <!-- Will be rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+    </div>
+
+    <!-- MODAL POPUP WINDOWS -->
+
+    <!-- A. Modal Kontak (Tambah/Edit) -->
+    <div id="modal-contact" class="modal-overlay">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h2 id="modal-contact-title">Tambah Kontak Baru</h2>
+          <button class="modal-close-btn">&times;</button>
+        </div>
+        <form id="form-contact">
+          <input type="hidden" id="contact-form-id" />
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="contact-form-name">Nama Lengkap*</label>
+              <input type="text" id="contact-form-name" class="form-control" placeholder="Contoh: Budi Santoso" required />
+            </div>
+            <div class="form-group">
+              <label for="contact-form-phone">Nomor WhatsApp*</label>
+              <input type="text" id="contact-form-phone" class="form-control" placeholder="Contoh: 08123456789 atau 628..." required />
+              <span style="font-size: 0.7rem; color: var(--text-secondary); display: block; margin-top: 4px;">Nomor otomatis dikonversi ke format 628...</span>
+            </div>
+            <div class="form-group">
+              <label for="contact-form-category">Kategori (Grup)</label>
+              <input type="text" id="contact-form-category" class="form-control" placeholder="Contoh: Pelanggan, Reseller, Teman (Default: Umum)" />
+            </div>
+            <div class="form-group" id="contact-form-owner-group" style="display: none; margin-top: 12px;">
+              <label for="contact-form-owner">Pemilik Kontak (User)*</label>
+              <select id="contact-form-owner" class="form-control"></select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary modal-close-btn">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- B. Modal Template (Tambah/Edit) -->
+    <div id="modal-template" class="modal-overlay">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h2 id="modal-template-title">Tambah Template Pesan</h2>
+          <button class="modal-close-btn">&times;</button>
+        </div>
+        <form id="form-template">
+          <input type="hidden" id="template-form-id" />
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="template-form-title">Judul Template*</label>
+              <input type="text" id="template-form-title" class="form-control" placeholder="Contoh: Ucapan Pembuka" required />
+            </div>
+            <div class="form-group">
+              <label for="template-form-category">Kategori Template</label>
+              <input type="text" id="template-form-category" class="form-control" placeholder="Contoh: Promosi, Penjualan, Sapaan" />
+            </div>
+            <div class="form-group">
+              <label for="template-form-message">Isi Pesan Template*</label>
+              <textarea id="template-form-message" class="form-control" style="min-height: 180px;" placeholder="Halo {nama},&#10;&#10;Terima kasih telah berbelanja..." required></textarea>
+              <span style="font-size: 0.725rem; color: var(--text-secondary); display: block; margin-top: 6px;">
+    Dukung Placeholder:
+    <b>{nama}</b>,
+    <b>{nomor}</b>,
+    <b>{kategori}</b>
+</span>
+
+<div id="template-global-container"
+     style="display:none; margin-top:16px;">
+
+    <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+        <input type="checkbox" id="template-form-global">
+        Jadikan Template Global (Admin)
+    </label>
+
+</div>
+
+</div>   <!-- tutup form-group -->
+
+</div>   <!-- tutup modal-body -->
+
+<div class="modal-footer">
+            <button type="button" class="btn btn-secondary modal-close-btn">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- C. Modal Preview Template Full -->
+    <div id="modal-preview-template" class="modal-overlay">
+      <div class="modal-container">
+        <div class="modal-header">
+          <h2 id="modal-preview-title">Judul Template</h2>
+          <button class="modal-close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div style="font-size: 0.825rem; color: var(--text-secondary); margin-bottom: 12px;">
+            Kategori: <span id="modal-preview-category" class="badge badge-default">Umum</span>
+          </div>
+          <div style="background-color: var(--background); padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border); white-space: pre-wrap; font-size: 0.9rem;" id="modal-preview-body">
+            Isi Template...
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close-btn">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- D. Modal Konfirmasi Hapus -->
+    <div id="modal-confirm-delete" class="modal-overlay">
+      <div class="modal-container" style="max-width: 400px;">
+        <div class="modal-header">
+          <h2>Konfirmasi Hapus</h2>
+          <button class="modal-close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p id="modal-confirm-delete-text">Apakah Anda yakin ingin menghapus data ini? Tindakan ini tidak dapat dibatalkan.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary modal-close-btn">Batal</button>
+          <button type="button" id="btn-confirm-delete-submit" class="btn btn-danger">Hapus</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- E. Modal Pilih User Untuk Impor Kontak (Admin Only) -->
+    <div id="modal-import-owner" class="modal-overlay">
+      <div class="modal-container" style="max-width: 400px;">
+        <div class="modal-header">
+          <h2>Pilih Pemilik Kontak Impor</h2>
+          <button class="modal-close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 16px;">
+            Anda mengimpor kontak sebagai <strong>Administrator</strong>. Silakan pilih pengguna yang akan memiliki kontak-kontak ini:
+          </p>
+          <div class="form-group">
+            <label for="import-owner-select">Pilih Pengguna*</label>
+            <select id="import-owner-select" class="form-control"></select>
+          </div>
+        </div>
+        <div class="modal-footer" style="margin-top: 20px;">
+          <button type="button" class="btn btn-secondary modal-close-btn">Batal</button>
+          <button type="button" id="btn-confirm-import-owner" class="btn btn-primary">Lanjutkan Impor</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- F. Modal User (Tambah Baru) -->
+    <div id="modal-user" class="modal-overlay">
+      <div class="modal-container" style="max-width: 420px;">
+        <div class="modal-header">
+          <h2 id="modal-user-title">Tambah User Baru</h2>
+          <button class="modal-close-btn">&times;</button>
+        </div>
+        <form id="form-user">
+          <div class="modal-body">
+            <div class="form-group">
+              <label for="user-form-username">Username*</label>
+              <input type="text" id="user-form-username" class="form-control" placeholder="Contoh: budi_sales" required />
+            </div>
+            <div class="form-group" style="margin-top: 12px;">
+              <label for="user-form-name">Nama Lengkap*</label>
+              <input type="text" id="user-form-name" class="form-control" placeholder="Contoh: Budi Santoso" required />
+            </div>
+            <div class="form-group" style="margin-top: 12px;">
+              <label for="user-form-password">Password Baru*</label>
+              <input type="password" id="user-form-password" class="form-control" placeholder="Masukkan password user..." required />
+            </div>
+            <div class="form-group" style="margin-top: 12px;">
+              <label for="user-form-role">Role (Peran)*</label>
+              <select id="user-form-role" class="form-control" required>
+                <option value="user">User Biasa</option>
+                <option value="admin">Administrator</option>
+              </select>
+            </div>
+          </div>
+          <div class="modal-footer" style="margin-top: 20px;">
+            <button type="button" class="btn btn-secondary modal-close-btn">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan User</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Load App Controller Module -->
+    <!-- Load Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/cloud.js"></script>
+<script src="js/cloud-contact.js"></script>
+<script src="js/cloud-template.js"></script>
+<script src="js/cloud-user.js"></script>
+<script src="js/cloud-history.js"></script>
+
+<!-- Load App Controller Module -->
+<script src="js/toast.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/helper.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/contact.js"></script>
+<script src="js/template.js"></script>
+<script src="js/history.js"></script>
+<script src="js/broadcast.js"></script>
+<script src="js/setting.js"></script>
+<script src="js/excel.js"></script>
+<script src="js/txt.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+
+<script>
+    AuthManager.checkAuthAndRedirect('dashboard');
+</script>
+
+</body>
+</html>
